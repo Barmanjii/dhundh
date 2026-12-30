@@ -1,0 +1,9 @@
+node_modules/
+dist/
+test-results/
+playwright-report/
+.env*
+*.log
+__pycache__/
+# Walk logs hold real locations.
+walk-*.json
