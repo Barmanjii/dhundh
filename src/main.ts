@@ -224,6 +224,8 @@ async function begin() {
 
   // Tracking doesn't wait for the map, so a slow download never costs part of a walk.
   if (unfinished) {
+    // The page is back. Without this, the time since the reload would count as hidden.
+    record({ type: "visible", t: Date.now() });
     track();
     draw(false);
   } else {

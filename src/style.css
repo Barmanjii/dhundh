@@ -13,6 +13,7 @@
   box-sizing: border-box;
 }
 [hidden] {
+  /* biome-ignore lint/complexity/noImportantStyles: hidden must win over every layout rule */
   display: none !important;
 }
 html,
@@ -122,16 +123,6 @@ dd {
   font-weight: 600;
   font-variant-numeric: tabular-nums;
 }
-#results > div {
-  display: flex;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 7px 0;
-  border-bottom: 1px solid var(--line);
-}
-#results dd {
-  text-align: right;
-}
 .live {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -142,6 +133,16 @@ dd {
 }
 .live dd {
   font-size: 1.3rem;
+}
+#results > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 7px 0;
+  border-bottom: 1px solid var(--line);
+}
+#results dd {
+  text-align: right;
 }
 .note {
   margin-top: 12px;

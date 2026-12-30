@@ -15,12 +15,12 @@ npm run dev
 
 Phones only share their location with pages on `https` or `localhost`, so testing on a phone needs an `https` address.
 
-| Command | What it does |
-|---|---|
-| `npm run build` | Checks types and builds the page into `dist/` |
-| `npm run lint` | Checks style and common mistakes |
-| `npm test` | Tests the rules for clearing fog and the results |
-| `npm run e2e` | Plays a made-up walk in a phone-sized browser. Run `npm run build` first |
+| Command         | What it does                                                             |
+| --------------- | ------------------------------------------------------------------------ |
+| `npm run build` | Checks types and builds the page into `dist/`                            |
+| `npm run lint`  | Checks style and common mistakes                                         |
+| `npm test`      | Tests the rules for clearing fog and the results                         |
+| `npm run e2e`   | Plays a made-up walk in a phone-sized browser. Run `npm run build` first |
 
 ## How it works
 
