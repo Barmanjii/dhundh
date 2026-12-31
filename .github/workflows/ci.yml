@@ -27,3 +27,30 @@ jobs:
       - run: npx tsc
       - run: npm test
       - run: npm audit --audit-level=high
+
+  walk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: android, browser: chromium }
+          - { project: iphone, browser: webkit }
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npx playwright install --with-deps ${{ matrix.browser }}
+      - run: npx playwright test --project=${{ matrix.project }}
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: walk-${{ matrix.project }}
+          path: test-results
