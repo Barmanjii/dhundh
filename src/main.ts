@@ -70,7 +70,7 @@ function draw(newFog: boolean) {
   if (latest) map.showPosition(latest);
 }
 
-function denied(error: GeolocationPositionError) {
+function explain(error: GeolocationPositionError) {
   if (error.code === error.PERMISSION_DENIED) {
     return "Location is off for this page. On iPhone, open Settings, Privacy & Security, Location Services, Safari Websites, and choose While Using the App. Then reload this page.";
   }
@@ -96,7 +96,7 @@ function track() {
       $("recentre").hidden = false;
     },
     (error) => {
-      const message = denied(error);
+      const message = explain(error);
       if (message === lastError) return;
       lastError = message;
       record({ type: "error", t: Date.now(), message: `Location error ${error.code}` });
