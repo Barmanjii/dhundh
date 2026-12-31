@@ -4,6 +4,8 @@ A city exploration game. Your city starts hidden under fog and clears as you wal
 
 The current version is a walk test. It measures whether a web page tracks a walk well enough on a phone: how accurate the positions are, how many are lost, and how much battery it uses.
 
+Try it: https://barmanjii.github.io/dhundh/
+
 ## Run it
 
 Needs Node 22 or newer.
@@ -21,6 +23,8 @@ Phones only share their location with pages on `https` or `localhost`, so testin
 | `npm run lint`  | Checks style and common mistakes                                         |
 | `npm test`      | Tests the rules for clearing fog and the results                         |
 | `npm run e2e`   | Plays a made-up walk in a phone-sized browser. Run `npm run build` first |
+
+Every push is checked. A merge to `main` is published once the checks pass.
 
 ## How it works
 
