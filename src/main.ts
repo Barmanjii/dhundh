@@ -1,7 +1,7 @@
 import { keepAwake } from "./awake";
 import { deleteEvents, loadEvents, saveEvent, splitWalks, type WalkEvent } from "./events";
 import { fogShape } from "./fog";
-import { createMap } from "./map";
+import type { createMap } from "./map";
 import { describe, results } from "./results";
 import "./style.css";
 import { type Fix, step } from "./walk";
@@ -231,6 +231,10 @@ async function begin() {
   } else {
     ready();
   }
+  // The map is most of the code, so the page can be used before it arrives.
+  const { createMap } = await import("./map").catch(() => {
+    throw new Error("The map did not load. Walks are still recorded. Reload to try the map again.");
+  });
   map = await createMap($("map"), fogShape(allCells));
   draw(true);
 }

@@ -75,3 +75,20 @@ test("says what to do when location is refused", async ({ page, context }) => {
   await page.getByRole("button", { name: "Start walk" }).click();
   await expect(page.getByRole("status")).toContainText("Location is off");
 });
+
+test("a walk can start before the map arrives, and without it", async ({ page }) => {
+  let refuse = () => {};
+  const refused = new Promise<void>((resolve) => {
+    refuse = resolve;
+  });
+  await page.route(/assets\/map-.*\.js/, async (route) => {
+    await refused;
+    await route.abort();
+  });
+  await page.goto("/");
+  await page.getByRole("button", { name: "Start walk" }).click();
+  await expect.poll(() => areas(page)).toBeGreaterThan(0);
+  refuse();
+  await expect(page.getByRole("status")).toContainText("The map did not load");
+  await expect(page.getByRole("button", { name: "Finish walk" })).toBeVisible();
+});
